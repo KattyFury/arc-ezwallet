@@ -52,7 +52,7 @@ type with one main action per screen.
 ## Run locally
 
 ```bash
-git clone https://github.com/KattyFury/project_arc_ezwallet.git && cd project_arc_ezwallet
+git clone https://github.com/KattyFury/arc-ezwallet.git && cd arc-ezwallet
 npm install
 npm run mock    # full UI with a fake wallet - no keys needed
 ```

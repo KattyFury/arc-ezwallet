@@ -37,7 +37,7 @@ the loan stays at ≤ 50% LTV and no Morpho authorization is left open; Memes re
 Please **do not open a public issue** for security problems.
 
 - Preferred: GitHub → **Security → Report a vulnerability** (private advisory) on
-  [this repository](https://github.com/KattyFury/project_arc_ezwallet/security/advisories/new).
+  [this repository](https://github.com/KattyFury/arc-ezwallet/security/advisories/new).
 - Alternative: email **support@ezwallet.cash** or DM [@0xhieuxyz](https://x.com/0xhieuxyz) on X.
 
 Please include what you did, what happened, and what you expected. Since this is a

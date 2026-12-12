@@ -1,4 +1,4 @@
-# Security Audit — project_arc_ezwallet
+# Security Audit — arc-ezwallet
 
 **Audited by:** Arc Studio  
 **Date:** 2026-10-24  

@@ -1,6 +1,6 @@
 # HANDOFF: ezwallet
 
-**Updated:** 2026-10-22 · **Repo:** `KattyFury/project_arc_ezwallet` (public) · **Local:** `D:\Files\Claude\project_arc_ezwallet`
+**Updated:** 2026-10-22 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Files\Claude\arc-ezwallet`
 **Status:** ezwallet.cash serves **Arc MAINNET** (real money). Target was a public launch in October 2026.
 
 Start of every session: read `CLAUDE.md`, this file, then `git pull`. No blind building and no guessed numbers: official docs first (Circle OpenAPI `developers.circle.com/openapi/user-controlled-wallets.yaml`, Arc `docs.arc.io/llms.txt` or the arc-docs MCP), and a live measurement for every number the app shows.
