@@ -1,7 +1,7 @@
 # HANDOFF: ezwallet
 
-**Updated:** 2026-12-23 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
-**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. Spec drafted, **NOT approved yet, no code changed**.
+**Updated:** 2026-12-27 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
+**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. Core first, UI later. **No code changed yet.**
 
 Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a live measurement. Older detail: `docs/archive/`, `MAINNET-AUDIT.md`.
 
@@ -9,15 +9,33 @@ Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a 
 Every change goes to BOTH branches: commit on `test`, `git checkout main && git merge --ff-only test`, push both. Pages auto-deploys both. The new version reaches `main` once, when all three parts are done; until then its code stays on `test`.
 
 ## Next, in order
-1. Owner approves the spec: `arc-ezwallet-PLAN.md` on the Desktop of the PC (Vietnamese, not in git). Two open choices:
-   - BNB Chain: A1 leave out and warn on Get paid (suggested), or A2 MetaMask users only.
-   - Paying to Morph: B1 wait for Circle forwarding (suggested), or B2 our gas wallet delivers.
-2. Test first: can an email + PIN wallet sign EIP-712 for another chain, with the same address as on Arc (existing and new accounts)? If not, only MetaMask users can gather: stop and ask.
-3. Mockups, 2-3 styles, owner picks.
-4. Build: clean up → pay → gather.
-5. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
+1. Owner picks the swap/bridge provider (suggested: Relay) and creates its API key.
+2. Core on `test`: one "Swap" that covers same-chain swap and bridge, like Jumper / Relay.
+3. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
+4. UI (layout B below).
 
-## Decided (50 questions, 2026-12-23)
+## Decided 2026-12-27 (wins over the older list below)
+- Login: email + PIN only. Web3 login (MetaMask) and "Pay from" are removed. Warn current MetaMask users first.
+- Main balance = USDC and EURC amounts side by side ("1,250.00 USDC  340.50 EURC"), no USD total. Other assets are secondary, in a dropdown.
+- Features: send, receive, swap + bridge merged into one.
+- Home = one screen, layout B, top to bottom: balance, notifications, wallet QR, one row (Contacts, Send, Receive, Saved QR), navbar.
+- Send opens two choices: paste address (left), scan QR (right). Receive opens custom QR.
+- Proposed, not confirmed: navbar Home, Swap, History, Menu.
+- The old plan file on the Desktop was deleted by the owner; this file is the spec.
+
+## Swap/bridge providers (measured 2026-12-27, 20 USDC, quotes only, no trade made)
+| Route | LI.FI out | Relay out |
+|---|---|---|
+| Arc USDC > Base USDC | 19.9453 | 19.9694 |
+| Base USDC > Arc USDC | 19.9500 (est. 18 min) | 19.9761 |
+| Arc USDC > BNB USDT | 19.9371 | 19.9657 |
+| Arc USDC > Arbitrum USDC | 19.9460 | 19.9681 |
+| Arc USDC > Arc EURC | 18.6436 | not measured (rate limit) |
+- Both list Arc mainnet (5042). LI.FI takes a fixed $0.05 at this size. Relay estimates about 1 s.
+- Relay deposit address: user sends from any wallet, it arrives on Arc, no signature or gas from us. Needs an API key, so into Arc is **not tested**. A wrong token sent there may be lost.
+- Relay `/quote/v3` needs a key on every call, server-side; default 50 quotes/min. Key price is not stated in its docs. Docs: https://docs.relay.link/llms.txt
+
+## Decided earlier (50 questions, 2026-12-23)
 - **Product:** pay anyone, on the network they use, from one balance on Arc. First users do not know crypto. English UI. Network words only when the user must choose.
 - **Tabs:** Pay (first screen: balance + pay), Get paid, History, Menu. Bell top right.
 - **Remove with code:** Lending, Borrow, Memes, Service hub (after the loan is closed). **Hide:** Exchange, back right after v1 as USDC⇄EURC in Menu; auto-convert needs its swap core. Other tokens: view + send in Menu.
