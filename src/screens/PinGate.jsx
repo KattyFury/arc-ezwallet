@@ -9,7 +9,7 @@ import { GRADIENT } from '../brandBg'
 // sign-in shows only Circle's PIN). While it opens, only the logo shows (clean background). A CANCEL/error reveals the retry button.
 export default function PinGate() {
   const { navigate, params } = useNav()
-  const next = params?.next || 'HomeSend'
+  const next = params?.next || 'Home'
 
   // Web3 wallet login has no PIN (PIN is a Circle UCW feature). If we somehow land here,
   // skip straight to the target screen so the user is never stuck on an unlock screen they cannot use.

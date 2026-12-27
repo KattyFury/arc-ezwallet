@@ -1,4 +1,4 @@
-// In-app notification queue (localStorage). Used by HomeSend to render in the hint area.
+// In-app notification queue (localStorage). Used by Home to render in the hint area.
 import { acct } from './store'
 // SPLIT PER WALLET (bug fix 2026-09-11, same root cause store.js already fixed once for contacts/QR
 // storage - see its own top comment): this used to be one global 'ez_notifs' key, so signing out and

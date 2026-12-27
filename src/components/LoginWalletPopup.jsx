@@ -89,7 +89,7 @@ export default function LoginWalletPopup({ onClose }) {
       // Mark session as unlocked so PinGate is skipped (Web3 wallets sign at transaction time)
       sessionStorage.setItem('ez_pin_ok', '1')
 
-      navigate('HomeSend')
+      navigate('Home')
     } catch (e) {
       // User rejected the request (code 4001) or another provider error
       if (e.code === 4001) {

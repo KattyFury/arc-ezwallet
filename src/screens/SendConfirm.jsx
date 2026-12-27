@@ -420,7 +420,7 @@ export default function SendConfirm() {
         </div>
       )}
 
-      <ExitBar onClick={() => navigate('HomeSend')} />
+      <ExitBar onClick={() => navigate('Home')} />
     </div>
   )
 }

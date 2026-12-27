@@ -5,7 +5,7 @@ import { TOKENS, getTxMemo, getDisplayRates, EXPLORER, loadHistoryRows } from '.
 import Icon from '../components/Icon'
 import { loadContacts } from '../store'
 import ScreenSheet from '../components/ScreenSheet'
-import ExitBar from '../components/ExitBar'
+import NavBar from '../components/NavBar'
 import { GRADIENT } from '../brandBg'
 
 const ARCSCAN = EXPLORER
@@ -274,7 +274,7 @@ export default function TxHistory() {
           rows, so the row padding below has no Figma evidence and is left as-is). */}
       {/* ⚠️ ABSOLUTE card (fix 2026-09-27), not className="row-2-8": as a plain grid item it painted UNDER the
           absolutely-positioned ScreenSheet - the same bug SavedQRList had - so the grey box never showed. */}
-      <div style={{ position: 'absolute', left: 'var(--m)', top: '10.19dvh', width: 'var(--cw)', height: '69.43dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--color-card)', borderRadius: 16, padding: 'calc(8 * var(--u)) calc(16 * var(--u)) 0', alignItems: 'stretch', justifyContent: 'flex-start', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 'var(--m)', top: '10.19dvh', width: 'var(--cw)', height: 'calc(81.52dvh - 16 * var(--u))', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--color-card)', borderRadius: 16, padding: 'calc(8 * var(--u)) calc(16 * var(--u)) 0', alignItems: 'stretch', justifyContent: 'flex-start', overflow: 'hidden' }}>
       <div className="scroll-hidden" style={{
         display: 'flex', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'flex-start', height: '100%', overflowY: 'auto',
         WebkitMaskImage: 'linear-gradient(to top, transparent 0, black calc(100dvh / 30))',
@@ -304,14 +304,7 @@ export default function TxHistory() {
       </div>
       </div>
 
-      {/* ONE full-width Done button (user decision 2026-09-24: the 3-button Send/Receive/Done row looked
-          cluttered - the Send/Receive filter feature is removed entirely, not just visually). */}
-      {/* Owner 2026-10-20: a lone button = --btn-lone (296), centred - .row10-single does it. */}
-      <div className="row10-single">
-        <button className="btn btn-primary" onClick={() => navigate('MenuScreen')}>Done</button>
-      </div>
-
-      <ExitBar onClick={() => navigate('MenuScreen')} />
+      <NavBar active="TxHistory" />
 
       {/* Transaction detail popup */}
       {selected && d && (

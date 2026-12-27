@@ -162,10 +162,10 @@ export default function SendReceipt() {
           8px gap. Centre 85.63dvh, glow shadow. */}
       <div style={{ position: 'absolute', left: 'var(--m)', right: 'var(--m)', top: '85.66dvh', transform: 'translateY(-50%)', display: 'flex', gap: 'calc(16 * var(--u))' }}>
         <button className="btn btn-secondary" style={{ flex: 1, boxShadow: 'var(--shadow-y2)' }} onClick={saveReceipt}>Save receipt</button>
-        <button className="btn btn-primary" style={{ flex: 1, boxShadow: 'var(--shadow-y2)' }} onClick={() => navigate('HomeSend')}>Done</button>
+        <button className="btn btn-primary" style={{ flex: 1, boxShadow: 'var(--shadow-y2)' }} onClick={() => navigate('Home')}>Done</button>
       </div>
 
-      <ExitBar onClick={() => navigate('HomeSend')} />
+      <ExitBar onClick={() => navigate('Home')} />
     </div>
   )
 }

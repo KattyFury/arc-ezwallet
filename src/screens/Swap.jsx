@@ -1,10 +1,9 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { useNav } from '../nav'
 import Icon from '../components/Icon'
 import PctSlider from '../components/PctSlider'
 import Numpad from '../components/Numpad'
 import ScreenSheet from '../components/ScreenSheet'
-import ExitBar from '../components/ExitBar'
+import NavBar from '../components/NavBar'
 import { GRADIENT } from '../brandBg'
 import { estimateSwap, estimateSwapFee, executeSwap, getSDK, executeChallenge, refreshSession, ensureWalletAddress, circleErrorMessage } from '../circle'
 import { getTokenBalances, getDisplayRates, cachedRates, cachedBalances } from '../chain'
@@ -88,7 +87,6 @@ function TwoLineFit({ sizes, children }) {
 }
 
 export default function Swap() {
-  const { navigate } = useNav()                  // the row 10 Exit button → back to Service Hub
   const [fromSym, setFromSym] = useState('EURC') // default: the "out of USDC" rescue → swap another token INTO USDC
   const [toSym, setToSym] = useState('USDC')
   const [pct, setPct] = useState(0)              // the selected % OF BALANCE (0-100) - the single source of truth for the amount
@@ -593,10 +591,7 @@ export default function Swap() {
         })()}
       </div>
 
-      {/* EXIT - node 1:65: white text on the gradient reveal zone below the sheet, same as every other
-          Menu-reached sub-screen now (Security/About) - replaces the pre-redesign red-text .row-10 Exit,
-          since the shell itself changed from plain-white to gradient+sheet. */}
-      <ExitBar onClick={() => navigate('ServiceHub')} />
+      <NavBar active="Swap" />
     </div>
   )
 }

@@ -42,6 +42,8 @@ function pollIncoming(after) {
       const recv = all.filter(tx => tx.to?.toLowerCase() === lower)
       const lastSeen = parseInt(localStorage.getItem(`ez_last_recv_ts_${acct()}`) || '0')
       if (recv[0]) localStorage.setItem(`ez_last_recv_ts_${acct()}`, recv[0].timeStamp)
+      // Nothing received yet: start from 1, so a new wallet's FIRST payment is announced too.
+      else if (!lastSeen && localStorage.getItem('ez_wallet_id')) localStorage.setItem(`ez_last_recv_ts_${acct()}`, '1')
       if (lastSeen) {
         const seen = notifiedHashes()
         for (const tx of recv.filter(tx => parseInt(tx.timeStamp) > lastSeen && !seen.has(tx.hash)).reverse()) {
@@ -148,7 +150,8 @@ function HintBlock({ lines }) {
 //   · RECEIVE screen → 5s  (the QR is being held out to someone, the user is STANDING THERE WAITING)
 //   · SEND screen    → 15s (nobody is waiting for money here)
 // Fast where someone is waiting, sparse where nobody is - do not put the whole app on one dense interval.
-export default function NotifArea({ hints = [], warning = null, pollMs = 15000 }) {
+// empty = the line shown when there is nothing at all.
+export default function NotifArea({ hints = [], warning = null, pollMs = 15000, empty = null }) {
   const { navigate } = useNav()
   const [notifs, setNotifs] = useState(getNotifs())
   const scrollRef = useRef(null)
@@ -225,6 +228,7 @@ export default function NotifArea({ hints = [], warning = null, pollMs = 15000 }
     }}>
       {/* gap 10 = the spacing the Figma card uses between the hint block and the notification pill */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(8 * var(--u))', minHeight: '100%', justifyContent: 'flex-end' }}>
+        {items.length === 0 && empty && <div style={{ margin: 'auto', fontSize: NOTIF_FS, color: 'var(--color-muted-2)' }}>{empty}</div>}
         {items.map(n => {
           if (n.type === 'hint') return <HintBlock key={n.id} lines={n.hints} />
           if (n.type === 'warning') return <div key={n.id}>{n.node}</div>

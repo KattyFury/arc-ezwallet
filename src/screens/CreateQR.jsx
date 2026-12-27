@@ -138,14 +138,14 @@ export default function CreateQR() {
       {/* The [Back][Continue] buttons - node 18:103/18:104/18:105/18:106: "Back"/"Continue" (was
           "Cancel"/"Create QR" - the exact Figma labels). Standard row10-dual position. */}
       <div className="row10-dual">
-        <button className="btn btn-secondary" onClick={() => navigate(fromLibrary ? 'SavedQRList' : 'HomeReceive')}>Back</button>
+        <button className="btn btn-secondary" onClick={() => navigate(fromLibrary ? 'SavedQRList' : 'Home')}>Back</button>
         <button className="btn btn-primary" disabled={amount <= 0}
-          onClick={() => navigate('ShowQR', { amount, currency: cur, name: name.trim(), saveToLibrary: fromLibrary, back: fromLibrary ? 'SavedQRList' : 'HomeReceive' })}>
+          onClick={() => navigate('ShowQR', { amount, currency: cur, name: name.trim(), saveToLibrary: fromLibrary, back: fromLibrary ? 'SavedQRList' : 'Home' })}>
           Continue
         </button>
       </div>
 
-      {(typingText) && <ExitBar onClick={() => navigate(fromLibrary ? 'SavedQRList' : 'HomeReceive')} />}
+      {(typingText) && <ExitBar onClick={() => navigate(fromLibrary ? 'SavedQRList' : 'Home')} />}
 
       {showCur && (
         <div className="popup-overlay" onClick={() => setShowCur(false)}>

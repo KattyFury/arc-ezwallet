@@ -10,8 +10,8 @@
 //
 // USE:
 //   npm run mock                                   # dev server on :5173 with fake balances
-//   node tools/figma-check.mjs HomeSend ref.png    # → figma-check/diff_HomeSend.png (app | diff | figma)
-//   node tools/figma-check.mjs HomeSend ref.png --probe 195,374 195,412 48,774
+//   node tools/figma-check.mjs Home ref.png    # → figma-check/diff_Home.png (app | diff | figma)
+//   node tools/figma-check.mjs Home ref.png --probe 195,374 195,412 48,774
 //   node tools/figma-check.mjs SendConfirm ref.png --params '{"address":"0xAbC...","amount":25}'
 //     (screens that read nav params - SendConfirm/SendReceipt - crash on undefined without this;
 //     App.jsx's ?screen= override reads a matching ?params= query param)

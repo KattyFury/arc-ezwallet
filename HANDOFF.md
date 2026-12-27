@@ -1,7 +1,7 @@
 # HANDOFF: ezwallet
 
 **Updated:** 2026-12-27 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
-**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. Core first, UI later. **Swap core (part 1 of 3) is on `test` only, no screen uses it yet, no real transfer made.**
+**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. **On `test` only (owner: test site first, not `main`): the new Home (layout B) + navbar, and the swap core. No screen uses the cross-chain part yet, no real transfer made.**
 
 Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a live measurement. Older detail: `docs/archive/`, `MAINNET-AUDIT.md`.
 
@@ -9,10 +9,18 @@ Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a 
 Every change goes to BOTH branches: commit on `test`, `git checkout main && git merge --ff-only test`, push both. Pages auto-deploys both. The new version reaches `main` once, when all three parts are done; until then its code stays on `test`.
 
 ## Next, in order
-1. Set `RELAY_API_KEY` (secret; value = `EZWALLET_RELAY_API_KEY` in `.secrets/keys.env`) in Cloudflare Pages, preview and production. Without it Relay routes answer 503.
+1. Owner tries the new Home on test.ezwallet.cash.
 2. First real transfer, small, with the owner's OK: one Relay route, one CCTP route, one deposit into Arc.
-3. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
-4. UI (layout B below).
+3. Swap screen: add the network choice (one screen for swap + bridge).
+4. Remove web3 login (warn MetaMask users first).
+5. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
+6. Before `main`: set `RELAY_API_KEY` (secret; value = `EZWALLET_RELAY_API_KEY` in `.secrets/keys.env`) on the mainnet Pages project. The test site has it. Without it Relay routes answer 503.
+
+## New Home (built 2026-12-27)
+- `src/screens/Home.jsx` replaces HomeSend + HomeReceive. Balances are read again 5 s after the previous read ends, one at a time, paused while the tab is hidden.
+- Navbar (`src/components/NavBar.jsx`): Home, Swap, History, Menu. Service hub moved to Menu. Menu still shows the USD total on top.
+- Checked in mock mode at 393x852, 375x667, 320x568, 1440x900. Not checked: a signed-in wallet on a real phone (QR scan, Share).
+- Known, accepted: a brand-new wallet whose first history read fails right before its first payment gets no notification; balance and History are right.
 
 ## Decided 2026-12-27 (wins over the older list below)
 - Login: email + PIN only. Web3 login (MetaMask) and "Pay from" are removed. Warn current MetaMask users first.
@@ -20,7 +28,6 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 - Features: send, receive, swap + bridge merged into one.
 - Home = one screen, layout B, top to bottom: balance, notifications, wallet QR, one row (Contacts, Send, Receive, Saved QR), navbar.
 - Send opens two choices: paste address (left), scan QR (right). Receive opens custom QR.
-- Proposed, not confirmed: navbar Home, Swap, History, Menu.
 - The old plan file on the Desktop was deleted by the owner; this file is the spec.
 
 ## Swap core (built 2026-12-27)

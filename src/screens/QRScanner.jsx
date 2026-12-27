@@ -142,11 +142,11 @@ export default function QRScanner() {
       {/* WHITE Back + BLUE "QR image" (owner 2026-10-20, after trying a lone Done + a small "Choose from library" pill):
           picking a QR from the photo library is this screen's other way in, so it is the blue one. */}
       <div className="row10-dual">
-        <button className="btn btn-secondary" onClick={() => navigate('HomeSend')}>Back</button>
+        <button className="btn btn-secondary" onClick={() => navigate('Home')}>Back</button>
         <button className="btn btn-primary" onClick={() => fileRef.current?.click()}>QR image</button>
       </div>
 
-      <ExitBar onClick={() => navigate('HomeSend')} />
+      <ExitBar onClick={() => navigate('Home')} />
     </div>
   )
 }

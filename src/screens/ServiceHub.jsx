@@ -1,4 +1,4 @@
-import NavBar from '../components/NavBar'
+import ExitBar from '../components/ExitBar'
 import ScreenSheet from '../components/ScreenSheet'
 import Icon from '../components/Icon'
 import { useNav } from '../nav'
@@ -33,7 +33,7 @@ export default function ServiceHub() {
 
   return (
     <div className="screen" style={{ background: GRADIENT }}>
-      <ScreenSheet active="ServiceHub" />
+      <ScreenSheet />
 
       {/* TITLE - node 58:143. `.sheet-title` (index.css) is the shared 24px-tier title class for every
           gradient+ScreenSheet screen (promoted once Exchange/Security/About also needed it). */}
@@ -72,7 +72,7 @@ export default function ServiceHub() {
       })}
       </div>
 
-      <NavBar active="ServiceHub" />
+      <ExitBar onClick={() => navigate('MenuScreen')} />
     </div>
   )
 }

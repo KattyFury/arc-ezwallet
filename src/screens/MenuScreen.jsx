@@ -9,7 +9,7 @@ import { useNav } from '../nav'
 import { GRADIENT } from '../brandBg'
 import { NET } from '../clientNet'
 
-// ⛔ 'Service Hub' NOT HERE - it is already TAB 1 of the NavBar (unchanged rule from before the redesign).
+// Transaction history is a NavBar tab, so it has no row here; the Service hub lost its tab and has one (owner 2026-12-27).
 //
 // MENU - Figma node 58:164, rebuilt 2026-09-23. Row centres/dividers below are that node's own numbers,
 // converted the usual way (x = px/390 as %, y = px/844 as dvh).
@@ -29,7 +29,7 @@ const BTN_TOP = `calc(10.19dvh + ${CARD_H + 24} * var(--u))`                    
 const rowC = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 80 * i} * var(--u))` // centre of row i (44-high row → +22)
 const ruleTop = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 80 * i + 40} * var(--u))`
 const ITEMS = [
-  { id: 'TxHistory', label: 'Transaction history',            icon: 'clock' },
+  { id: 'ServiceHub', label: 'Service hub',                   icon: 'hub' },
   // Figma merges the old separate Security/Currency rows into one: "Security, language & currency",
   // renamed "Security & Region" (user decision 2026-09-27).
   // Security.jsx (node 58:332, rebuilt 2026-09-24) now absorbs the language/currency chips inline -
@@ -83,7 +83,7 @@ export default function MenuScreen() {
       {/* Everything lives in this layer so the Deposit/Withdraw popup can blur it - same as Login + its email popup.
           inset:0 keeps every absolute coordinate below unchanged; taps are cut while a popup is open. */}
       <div style={{ position: 'absolute', inset: 0, filter: popup ? 'blur(6px)' : 'none', pointerEvents: popup ? 'none' : 'auto' }}>
-      <ScreenSheet active="MenuScreen" />
+      <ScreenSheet />
 
       <BalanceHeader totalUsd={totalUsd} loading={totalUsd === null} />
 

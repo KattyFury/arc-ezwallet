@@ -99,7 +99,7 @@ export default function LoginEmailPopup({ onClose }) {
     if (info?.walletId) localStorage.setItem('ez_wallet_id', info.walletId)
     saveEmailHistory(emailStr)
     sessionStorage.setItem('ez_pin_ok', '1')   // OTP users have no PIN → skip the PIN gate
-    navigate('HomeSend')
+    navigate('Home')
   }
 
   async function handleSubmit() {
@@ -176,8 +176,8 @@ export default function LoginEmailPopup({ onClose }) {
 
       saveEmailHistory(email.trim())
       // First time = the PIN was just CREATED (challengeId present) → already authenticated → straight in. Second time on (no challengeId) → the PIN gate.
-      if (challengeId) { sessionStorage.setItem('ez_pin_ok', '1'); navigate('HomeSend') }
-      else navigate('PinGate', { next: 'HomeSend' })
+      if (challengeId) { sessionStorage.setItem('ez_pin_ok', '1'); navigate('Home') }
+      else navigate('PinGate', { next: 'Home' })
     } catch (e) {
       setError(circleErrorMessage(e))
     } finally {

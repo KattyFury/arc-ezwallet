@@ -15,8 +15,7 @@ import Splash from './screens/Splash'
 import { netHealth, NET } from './clientNet'
 import { isLabsHost } from './labs'
 const Login       = lazy(() => import('./screens/Login'))
-const HomeSend    = lazy(() => import('./screens/HomeSend'))
-const HomeReceive = lazy(() => import('./screens/HomeReceive'))
+const Home        = lazy(() => import('./screens/Home'))
 const Swap        = lazy(() => import('./screens/Swap'))
 const ServiceHub  = lazy(() => import('./screens/ServiceHub'))
 const Lending     = lazy(() => import('./screens/Lending'))      // LABS (src/labs.js)
@@ -46,7 +45,7 @@ const SCREENS = {
   AddToHome,
   Splash,
   Login,
-  HomeSend, HomeReceive, Swap, ServiceHub, MenuScreen,
+  Home, Swap, ServiceHub, MenuScreen,
   Lending, LendAction, LendPositions, BorrowAction, Memes, MemeToken,
   PasteAddress, SendAmount, SendConfirm, SendReceipt,
   CreateQR, ShowQR, SavedQRList,
@@ -74,7 +73,7 @@ export default function App() {
     // MOBILE BROWSER, NOT YET INSTALLED → offer the home-screen install FIRST (user's flow 2026-09-23).
     // Its Skip button continues to bootTarget() itself, so the rules below still decide where the user lands.
     if (shouldOfferInstall()) return { screen: 'AddToHome', params: {} }
-    // Session exists → through the PIN GATE (wallet unlock) before HomeSend, unless this session is already
+    // Session exists → through the PIN GATE (wallet unlock) before Home, unless this session is already
     // unlocked (ez_pin_ok). No session → Login. Lives in src/boot.js - AddToHome needs the same answer.
     return bootTarget()
   })
@@ -123,8 +122,7 @@ export default function App() {
     const idle = window.requestIdleCallback ? window.requestIdleCallback.bind(window) : cb => setTimeout(cb, 1600)
     const cancel = window.cancelIdleCallback ? window.cancelIdleCallback.bind(window) : clearTimeout
     const id = idle(() => {
-      import('./screens/HomeSend'); import('./screens/HomeReceive')
-      import('./screens/ServiceHub'); if (NET.swap) import('./screens/Swap'); import('./screens/MenuScreen')
+      import('./screens/Home'); if (NET.swap) import('./screens/Swap'); import('./screens/MenuScreen')
       import('./screens/SendAmount'); import('./screens/Contacts'); import('./screens/TxHistory')
       if (import.meta.env.VITE_MOCK !== '1') import('@circle-fin/w3s-pw-web-sdk').catch(() => {})
     })

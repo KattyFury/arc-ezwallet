@@ -37,7 +37,7 @@ const tokenIconFor = c => (effectiveToken(c) === 'USDC' ? 'usdc' : effectiveToke
 
 export default function SendAmount() {
   const { navigate, params } = useNav()
-  const { address, back = 'HomeSend' } = params
+  const { address, back = 'Home' } = params
   const name = params.name || findContactName(address)
   // WHAT YOU SCAN IS WHAT YOU GET: if the QR carries a valid currency → open in that currency (2 USDC shows as "2 USDC",
   // NOT converted to USD). An old/unclear QR (e.g. 'VND') → default to USD.
@@ -364,7 +364,7 @@ export default function SendAmount() {
 
       {/* Exit - node 58:390: sits BEHIND the grey numpad panel in Figma's own z-order (58:423's group is
           drawn after it), so it only shows while the panel is hidden (typing text / the note popup). */}
-      {(typingText || showNote) && <ExitBar onClick={() => navigate('HomeSend')} />}
+      {(typingText || showNote) && <ExitBar onClick={() => navigate('Home')} />}
 
       {/* SET DEFAULT NOTE popup - standard .popup-card (centred over rows 1-6). Set once → every send prefills
           the memo with this note (user decision 07-20e). */}

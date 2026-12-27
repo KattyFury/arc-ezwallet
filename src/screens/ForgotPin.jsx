@@ -13,7 +13,7 @@ import { GRADIENT } from '../brandBg'
 // PIN, back to back, inside the SAME iframe - there is no separate "now set a new PIN" step to build.
 export default function ForgotPin() {
   const { navigate, params } = useNav()
-  const next = params?.next || 'HomeSend'
+  const next = params?.next || 'Home'
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
   const tried = useRef(false)

@@ -95,11 +95,11 @@ export default function SavedQRList() {
       {/* A WHITE Back (left) + BLUE Add (right) pair following the .row10-dual standard (user decision 07-29; owner
           2026-10-20 tried a lone Done and brought this pair back): Add opens the same add-QR popup as the "+" tile. */}
       <div className="row10-dual">
-        <button className="btn btn-secondary" onClick={() => navigate('HomeReceive')}>Back</button>
+        <button className="btn btn-secondary" onClick={() => navigate('Home')}>Back</button>
         <button className="btn btn-primary" onClick={addQR}>Add</button>
       </div>
 
-      <ExitBar onClick={() => navigate('HomeReceive')} />
+      <ExitBar onClick={() => navigate('Home')} />
 
       {/* QR delete confirmation - standard popup (centred over rows 1-6). "Delete QR: <name>" (no name → the amount) */}
       {pendingDelete && (

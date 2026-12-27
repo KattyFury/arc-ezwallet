@@ -12,7 +12,7 @@ import { NETWORK_NOTE } from '../clientNet'
 
 export default function ShowQR() {
   const { navigate, params } = useNav()
-  const { amount, currency = 'USD', name = '', saveToLibrary, fromStorage, back = 'HomeReceive' } = params
+  const { amount, currency = 'USD', name = '', saveToLibrary, fromStorage, back = 'Home' } = params
   const walletAddr = localStorage.getItem('ez_wallet_addr') || ''
   // Arc chain lock - see src/qr.js. Do NOT hand-build `ezwallet:...` strings here any more.
   const qrValue = buildQR(walletAddr, { amount, currency })

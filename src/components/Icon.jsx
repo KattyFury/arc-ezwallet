@@ -40,6 +40,7 @@ import {
   Share2,           // share     - three connected nodes
   Shield,           // shield
   ArrowUpDown as TradeArrows, // trade - an up/down arrow pair, drawn heavier (Swap's reverse button)
+  ArrowRightLeft,   // swap      - left/right arrow pair (the NavBar's Swap tab)
   ArrowUp,          // up        - a plain up arrow (money sent)
   Send,             // send      - a paper plane (the Send button on each Contacts row, 2026-10-03)
   ArrowUpFromLine,  // withdraw  - arrow leaving a line (Menu Withdraw; owner picked option B 2026-10-03 - plain ↑ clashed with Send)
@@ -85,6 +86,7 @@ const ICONS = {
   deposit: ArrowDownToLine,
   share: Share2,
   shield: Shield,
+  swap: ArrowRightLeft,
   trade: TradeArrows,
   up: ArrowUp,
   warning: CircleAlert,

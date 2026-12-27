@@ -19,9 +19,9 @@ const logo = 'data:image/svg+xml;base64,' + readFileSync(new URL('../design/logo
 
 const browser = await chromium.launch()
 
-// 1. A fresh HomeSend screenshot (mock data: USDC, EURC, cirBTC + unverified tokens).
+// 1. A fresh Home screenshot (mock data: USDC, EURC, cirBTC + unverified tokens).
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 })
-await phone.goto(`${APP}/?screen=HomeSend`)
+await phone.goto(`${APP}/?screen=Home`)
 await phone.waitForTimeout(3000)
 const shot = 'data:image/png;base64,' + (await phone.screenshot()).toString('base64')
 

@@ -95,7 +95,7 @@ export default function Login() {
         if (info?.walletId) localStorage.setItem('ez_wallet_id', info.walletId)
 
         sessionStorage.setItem('ez_pin_ok', '1')   // Google users have no PIN → skip the PIN gate
-        navigate('HomeSend')
+        navigate('Home')
       } catch (e) {
         setGoogleErr(circleErrorMessage(e)); setRestoring(false)
       }

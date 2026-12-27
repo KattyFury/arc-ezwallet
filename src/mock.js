@@ -44,7 +44,7 @@ export const MOCK_TX = [
   { hash: '0xmockloan1', from: ADAPTER, to: MOCK_ADDR, value: '997255', tokenSymbol: 'USDC', tokenDecimal: '6', contractAddress: '0x3600000000000000000000000000000000000000', timeStamp: String(_now - 14400), op: 'loan' },
 ]
 
-// Seed a fake session → App.jsx sees a session + an unlocked PIN → straight into HomeSend.
+// Seed a fake session → App.jsx sees a session + an unlocked PIN → straight into Home.
 export function seedMockSession() {
   localStorage.setItem('ez_user_token', 'mock-token')
   localStorage.setItem('ez_wallet_addr', MOCK_ADDR)

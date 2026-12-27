@@ -193,13 +193,13 @@ export default function Contacts() {
       </div>
 
       <div className="row-10 row10-dual">
-        <button className="btn btn-secondary" onClick={() => navigate('HomeSend')}>Back</button>
+        <button className="btn btn-secondary" onClick={() => navigate('Home')}>Back</button>
         {/* TEXT ONLY, no icon (user decision 07-29): every Back/<action> button pair in the app is plain text -
             an icon on just this one looked out of place. */}
         <button className="btn btn-primary" onClick={openAdd}>Add</button>
       </div>
 
-      <ExitBar onClick={() => navigate('HomeSend')} />
+      <ExitBar onClick={() => navigate('Home')} />
 
       <input ref={fileRef} type="file" accept="image/*" onChange={pickFile} style={{ display: 'none' }} />
 

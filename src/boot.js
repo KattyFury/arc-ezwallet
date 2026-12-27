@@ -2,7 +2,7 @@
 // also needs it: when the user taps Skip there, it has to continue to wherever boot WOULD have gone,
 // and duplicating the session/PIN rules in two places is how they drift apart.
 
-// Session exists → through the PIN GATE (wallet unlock) before HomeSend, unless this session is already
+// Session exists → through the PIN GATE (wallet unlock) before Home, unless this session is already
 // unlocked (ez_pin_ok - set after verifying the PIN, or right after CREATING the PIN on first login).
 // No session → Login.
 export function bootTarget() {
@@ -12,13 +12,13 @@ export function bootTarget() {
   const walletAddr = localStorage.getItem('ez_wallet_addr')
   if (isWeb3Wallet && walletAddr) {
     sessionStorage.setItem('ez_pin_ok', '1')   // mark session unlocked so guards downstream pass
-    return { screen: 'HomeSend', params: {} }
+    return { screen: 'Home', params: {} }
   }
 
   const hasSession = localStorage.getItem('ez_user_token')
   if (!hasSession) return { screen: 'Login', params: {} }
   const unlocked = sessionStorage.getItem('ez_pin_ok')
-  return unlocked ? { screen: 'HomeSend', params: {} } : { screen: 'PinGate', params: { next: 'HomeSend' } }
+  return unlocked ? { screen: 'Home', params: {} } : { screen: 'PinGate', params: { next: 'Home' } }
 }
 
 export const A2HS_KEY = 'ez_a2hs_done'
