@@ -45,6 +45,8 @@ export const NETWORKS = {
       multicall3From: '0x522fAf9A91c41c443c66765030741e4AaCe147D0',
       multicall3:     '0xcA11bde05977b3631167028862bE2a173976CA11',
       swapAdapter:    '0x7FB8c7260b63934d8da38aF902f87ae6e284a845',   // @circle-fin/adapter-viem-v2 ADAPTER_CONTRACT_EVM_MAINNET
+      relayDepository: '0x4cD00E387622C35bDDB9b4c962C136462338BC31', // api.relay.link/chains, Arc protocol.v2.depository (2026-12-27)
+      tokenMessenger: '0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d',  // Circle CCTP V2 TokenMessengerV2 (developers.circle.com/cctp)
     },
   },
 }

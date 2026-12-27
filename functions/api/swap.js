@@ -8,6 +8,7 @@ import {
   fetchSwapIntent, validateIntent, buildSwapBatch, simulateBatch, simulateSwap,
 } from './_swapCore.js'
 import { netFrom, netError } from './_net.js'
+import { isBridge, handleBridge } from './_bridge.js'
 import { amountProblem, toBaseUnits } from '../../src/money.js'
 
 const W3S_API = 'https://api.circle.com/v1/w3s'
@@ -25,6 +26,8 @@ export async function onRequestPost(ctx) {
   try {
     const apiKey = ctx.env.API_KEY || ctx.env.CIRCLE_API_KEY
     const body = await ctx.request.json()
+    // One Swap for the user: the same endpoint takes `toChain` when the money leaves Arc (_bridge.js).
+    if (isBridge(net, body)) return await handleBridge(ctx, net, body)
     const { action, userToken, walletId, walletAddress, tokenIn, tokenOut, amountIn, refId } = body
 
     // Exchange = the VERIFIED tokens only (owner 2026-10-05: unverified tokens get their own "Memes" hub later; the Send

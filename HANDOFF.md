@@ -1,7 +1,7 @@
 # HANDOFF: ezwallet
 
 **Updated:** 2026-12-27 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
-**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. Core first, UI later. **No code changed yet.**
+**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. Core first, UI later. **Swap core (part 1 of 3) is on `test` only, no screen uses it yet, no real transfer made.**
 
 Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a live measurement. Older detail: `docs/archive/`, `MAINNET-AUDIT.md`.
 
@@ -9,8 +9,8 @@ Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a 
 Every change goes to BOTH branches: commit on `test`, `git checkout main && git merge --ff-only test`, push both. Pages auto-deploys both. The new version reaches `main` once, when all three parts are done; until then its code stays on `test`.
 
 ## Next, in order
-1. Owner picks the swap/bridge provider (suggested: Relay) and creates its API key.
-2. Core on `test`: one "Swap" that covers same-chain swap and bridge, like Jumper / Relay.
+1. Set `RELAY_API_KEY` (secret; value = `EZWALLET_RELAY_API_KEY` in `.secrets/keys.env`) in Cloudflare Pages, preview and production. Without it Relay routes answer 503.
+2. First real transfer, small, with the owner's OK: one Relay route, one CCTP route, one deposit into Arc.
 3. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
 4. UI (layout B below).
 
@@ -23,17 +23,16 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 - Proposed, not confirmed: navbar Home, Swap, History, Menu.
 - The old plan file on the Desktop was deleted by the owner; this file is the spec.
 
-## Swap/bridge providers (measured 2026-12-27, 20 USDC, quotes only, no trade made)
-| Route | LI.FI out | Relay out |
-|---|---|---|
-| Arc USDC > Base USDC | 19.9453 | 19.9694 |
-| Base USDC > Arc USDC | 19.9500 (est. 18 min) | 19.9761 |
-| Arc USDC > BNB USDT | 19.9371 | 19.9657 |
-| Arc USDC > Arbitrum USDC | 19.9460 | 19.9681 |
-| Arc USDC > Arc EURC | 18.6436 | not measured (rate limit) |
-- Both list Arc mainnet (5042). LI.FI takes a fixed $0.05 at this size. Relay estimates about 1 s.
-- Relay deposit address: user sends from any wallet, it arrives on Arc, no signature or gas from us. Needs an API key, so into Arc is **not tested**. A wrong token sent there may be lost.
-- Relay `/quote/v3` needs a key on every call, server-side; default 50 quotes/min. Key price is not stated in its docs. Docs: https://docs.relay.link/llms.txt
+## Swap core (built 2026-12-27)
+- One endpoint, `/api/swap`. No `toChain` = same-chain swap, unchanged (Circle kit). `toChain` = `functions/api/_bridge.js` + `_bridgeCore.js`; actions and params are listed at the top of `_bridge.js`.
+- Out of Arc: 25 EVM chains (`src/chains.js`), 21 by Relay, 4 by Circle CCTP forwarding (Sei, XDC, Codex, EDGE: not on Relay). USDC only: from EURC, Relay gives a call we cannot check, so swap to USDC first. No Solana, Tron, Bitcoin yet.
+- Into Arc: Relay deposit address (`depositAddress`), Relay chains only. `refundTo`: `'sender'` for a personal wallet; for an exchange the UI must ask for an address on that chain. Recovery owner = the user's own wallet (one personal_sign, Relay "Programmatic Withdrawals"; no screen for it yet).
+- We never sign provider calldata: Relay's terms are checked and their hash recomputed, the batch is built here, simulated, then one PIN. The user's own Arc address is refused as receiver on another chain.
+- UI rules: new `refId` (uuid) per confirm, same one on retry; send back the `minOut` shown; follow with `bridgeStatus` using the Arc tx hash.
+- CCTP stuck (`attested: true`, no `txHash` for long): anyone can deliver the same message + attestation (`iris-api.circle.com/v2/messages/26?transactionHash=`) with `receiveMessage` on the destination. Never burn again.
+- Check: `RELAY_API_KEY=... node tools/verify-bridge.mjs <Arc address holding USDC> [amount]` (quotes + simulation, spends nothing). 2026-12-27: 26 of 26 OK; 5 USDC arrives as 4.85 to 4.98.
+- Not tested: a signed transfer, delivery, a refund, a withdrawal. XDC's USDC address is from Circle's list, not read on chain.
+- Relay: default 50 quotes/min; it ignores unknown query filters, so always check the returned rows.
 
 ## Decided earlier (50 questions, 2026-12-23)
 - **Product:** pay anyone, on the network they use, from one balance on Arc. First users do not know crypto. English UI. Network words only when the user must choose.
