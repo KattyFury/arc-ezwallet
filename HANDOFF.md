@@ -10,7 +10,7 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 
 ## Next, in order
 1. Owner tries the new Home on test.ezwallet.cash.
-2. First real transfer, small, with the owner's OK: one Relay route, one CCTP route, one deposit into Arc.
+2. First real transfer, small, with the owner's OK: one Relay route, one CCTP route, one deposit into Arc. Asked 2026-12-27, no answer yet: 5 USDC Arc to Base; needs his OK and a Base address that is not his ezwallet address.
 3. Swap screen: add the network choice (one screen for swap + bridge).
 4. Remove web3 login (warn MetaMask users first).
 5. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
