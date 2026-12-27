@@ -1,4 +1,4 @@
-// The network this BUILD targets (VITE_NETWORK in .env.development / .env.mock / .env.production, or the Pages
+// The network this BUILD targets (VITE_NETWORK, set in vite.config.js or by the Pages
 // build environment). getNetwork throws on an unset/unknown name - a misbuilt app fails closed instead of
 // quietly talking to the wrong chain. See src/network.js.
 import { getNetwork, checkNetwork } from './network'

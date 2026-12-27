@@ -1,6 +1,6 @@
 // ══════════════════════════════════════════════════════════
 // MOCK MODE (2026-07-15) - runs LOCALLY to check UI/flow, WITHOUT touching the Circle SDK.
-//   On:   npm run mock   (Vite --mode mock reads .env.mock, which sets VITE_MOCK=1)
+//   On:   npm run mock   (vite.config.js sets VITE_MOCK=1 in mode mock)
 //   Off:  npm run dev    (normal) - flag unset → MOCK=false.
 // NEVER reaches production: a prod build (mode=production) has no VITE_MOCK.
 // What it does: skips Login + PIN → straight into the app with a FAKE WALLET and FAKE BALANCES; every /api/* and

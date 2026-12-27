@@ -15,8 +15,15 @@ const testIcon = {
   },
 }
 
+// Arc MAINNET is the only network. A VITE_NETWORK set by the Pages build wins; functions read NETWORK, both must match.
+process.env.VITE_NETWORK ??= 'mainnet'
+
+// `npm run mock` only: fake wallet and balances, no Login/PIN, Circle blocked. Every other mode clears it.
+const mockFlag = { name: 'mock-flag', config: (_, { mode }) => { delete process.env.VITE_MOCK; if (mode === 'mock') process.env.VITE_MOCK = '1' } }
+
 export default defineConfig({
   plugins: [
+    mockFlag,
     react(),
     nodePolyfills({
       include: ['util', 'stream', 'buffer', 'events', 'crypto'],
