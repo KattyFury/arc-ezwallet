@@ -29,6 +29,7 @@ const PasteAddress = lazy(() => import('./screens/PasteAddress'))
 const SendAmount  = lazy(() => import('./screens/SendAmount'))
 const SendConfirm = lazy(() => import('./screens/SendConfirm'))
 const SendReceipt = lazy(() => import('./screens/SendReceipt'))
+const Receive     = lazy(() => import('./screens/Receive'))
 const CreateQR    = lazy(() => import('./screens/CreateQR'))
 const ShowQR      = lazy(() => import('./screens/ShowQR'))
 const SavedQRList = lazy(() => import('./screens/SavedQRList'))
@@ -48,7 +49,7 @@ const SCREENS = {
   Home, Swap, ServiceHub, MenuScreen,
   Lending, LendAction, LendPositions, BorrowAction, Memes, MemeToken,
   PasteAddress, SendAmount, SendConfirm, SendReceipt,
-  CreateQR, ShowQR, SavedQRList,
+  Receive, CreateQR, ShowQR, SavedQRList,
   Contacts, QRScanner,
   TxHistory,
   Security,
@@ -123,7 +124,7 @@ export default function App() {
     const cancel = window.cancelIdleCallback ? window.cancelIdleCallback.bind(window) : clearTimeout
     const id = idle(() => {
       import('./screens/Home'); if (NET.swap) import('./screens/Swap'); import('./screens/MenuScreen')
-      import('./screens/SendAmount'); import('./screens/Contacts'); import('./screens/TxHistory')
+      import('./screens/SendAmount'); import('./screens/Receive'); import('./screens/Contacts'); import('./screens/TxHistory')
       if (import.meta.env.VITE_MOCK !== '1') import('@circle-fin/w3s-pw-web-sdk').catch(() => {})
     })
     return () => cancel(id)

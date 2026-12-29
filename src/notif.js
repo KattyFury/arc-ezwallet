@@ -36,3 +36,15 @@ export function addNotif(text, type = 'info', hash = null, dedupeKey = null, mem
 export function dismissNotif(id) {
   localStorage.setItem(key(), JSON.stringify(getNotifs().filter(n => n.id !== id)))
 }
+
+// Which notifications the user has already seen (the bell's dot). By id, not by time: `ts` is when the event HAPPENED,
+// which can be before the list was last opened. Per wallet, like the list itself.
+const seenKey = () => `ez_notif_seen_${acct()}`
+export function markNotifsSeen() {
+  localStorage.setItem(seenKey(), JSON.stringify(getNotifs().map(n => n.id)))
+}
+export function hasUnseenNotifs(list = getNotifs()) {
+  let seen = []
+  try { seen = JSON.parse(localStorage.getItem(seenKey()) || '[]') } catch { /* unreadable = nothing seen */ }
+  return list.some(n => !seen.includes(n.id))
+}

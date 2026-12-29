@@ -1,12 +1,12 @@
 import { useNav } from '../nav'
 import Icon from '../components/Icon'
 
-// THE NAVBAR (layout B, owner 2026-12-27): a white bar filling row 10 (774-844 of 844), four equal icon + label tabs.
+// THE NAVBAR (tabs: owner 2026-12-29): a white bar filling row 10 (774-844 of 844), four equal icon + label tabs.
 const TABS = [
-  { id: 'Home',       label: 'Home',    icon: 'hub' },
-  { id: 'Swap',       label: 'Swap',    icon: 'swap' },
-  { id: 'TxHistory',  label: 'History', icon: 'clock' },
-  { id: 'MenuScreen', label: 'Menu',    icon: 'menu' },
+  { id: 'Home',       label: 'Home',     icon: 'home' },
+  { id: 'Contacts',   label: 'Contacts', icon: 'contacts' },
+  { id: 'TxHistory',  label: 'History',  icon: 'clock' },
+  { id: 'MenuScreen', label: 'Account',  icon: 'human' },
 ]
 
 export default function NavBar({ active }) {

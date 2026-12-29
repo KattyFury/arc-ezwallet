@@ -9,7 +9,8 @@ import { useNav } from '../nav'
 import { GRADIENT } from '../brandBg'
 import { NET } from '../clientNet'
 
-// Transaction history is a NavBar tab, so it has no row here; the Service hub lost its tab and has one (owner 2026-12-27).
+// ACCOUNT, the 4th tab (owner 2026-12-29; file name kept): everything that has no place on Home. History and Contacts are tabs.
+// ROW STEP 64 since 2026-12-29 (was 80): a 6th row, Saved QR, has to fit above the navbar.
 //
 // MENU - Figma node 58:164, rebuilt 2026-09-23. Row centres/dividers below are that node's own numbers,
 // converted the usual way (x = px/390 as %, y = px/844 as dvh).
@@ -26,10 +27,11 @@ import { NET } from '../clientNet'
 // The info card is 164 tall (owner 2026-10-20): 24 + three 28-lines 16 apart + 24, all on the 8-grid.
 const CARD_H = 164
 const BTN_TOP = `calc(10.19dvh + ${CARD_H + 24} * var(--u))`                        // info card bottom + 24
-const rowC = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 80 * i} * var(--u))` // centre of row i (44-high row → +22)
-const ruleTop = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 80 * i + 40} * var(--u))`
+const rowC = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 64 * i} * var(--u))` // centre of row i (44-high row → +22)
+const ruleTop = (i) => `calc(10.19dvh + ${CARD_H + 24 + 70 + 32 + 22 + 64 * i + 32} * var(--u))`
 const ITEMS = [
   { id: 'ServiceHub', label: 'Service hub',                   icon: 'hub' },
+  { id: 'SavedQRList', label: 'Saved QR',                     icon: 'download' },
   // Figma merges the old separate Security/Currency rows into one: "Security, language & currency",
   // renamed "Security & Region" (user decision 2026-09-27).
   // Security.jsx (node 58:332, rebuilt 2026-09-24) now absorbs the language/currency chips inline -

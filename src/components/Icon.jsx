@@ -47,6 +47,10 @@ import {
   ArrowDownToLine,  // deposit   - arrow landing on a line (Menu Deposit; plain ↓ clashed with Receive)
   CircleAlert,      // warning   - an exclamation mark inside a circle
   X,                // x         - a plain cross
+  House,            // home      - the Home tab (2026-12-29)
+  Users,            // contacts  - the Contacts tab
+  Bell,             // bell      - notifications
+  ClipboardPaste,   // paste     - the Paste shortcut
   // New with the 2026-09-23 redesign - the fake iOS share sheet on the Add screen needs Apple's own
   // five rows, so these match what iOS actually draws (see the user's screenshot of the real sheet).
   BookOpen,         // Add Bookmark to...  - an open book
@@ -91,6 +95,10 @@ const ICONS = {
   up: ArrowUp,
   warning: CircleAlert,
   x: X,
+  home: House,
+  contacts: Users,
+  bell: Bell,
+  paste: ClipboardPaste,
   // the Add screen's share sheet
   bookmark: BookOpen,
   star: Star,

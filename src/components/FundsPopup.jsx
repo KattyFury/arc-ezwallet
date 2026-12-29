@@ -109,7 +109,7 @@ function Deposit() {
   )
 }
 
-function Withdraw() {
+function Withdraw({ back }) {
   const { navigate } = useNav()
   const me = localStorage.getItem('ez_wallet_addr')
   const [tokens, setTokens] = useState(() => cachedBalances(me))
@@ -148,7 +148,7 @@ function Withdraw() {
   function go() {
     if (!ok) return
     if (cex) saveCex(cex.id, addr)
-    navigate('SendConfirm', { address: addr, name: cex ? cex.name : null, amount: Number(amt), amountStr: amt, memo: '', currency: cur.symbol, back: 'MenuScreen' })
+    navigate('SendConfirm', { address: addr, name: cex ? cex.name : null, amount: Number(amt), amountStr: amt, memo: '', currency: cur.symbol, back })
   }
 
   return (
@@ -225,7 +225,7 @@ function Withdraw() {
   )
 }
 
-export default function FundsPopup({ mode, onClose }) {
+export default function FundsPopup({ mode, onClose, back = 'MenuScreen' }) {
   return (
     // Full-screen catcher: a tap outside the card closes the popup.
     <div onClick={onClose} style={{ position: 'absolute', inset: 0, zIndex: 100 }}>
@@ -243,7 +243,7 @@ export default function FundsPopup({ mode, onClose }) {
         <div style={{ textAlign: 'center', fontSize: 'var(--fs-h2)', fontWeight: 'var(--fw-semibold)', color: 'var(--color-black)' }}>
           {mode === 'deposit' ? 'Deposit' : 'Withdraw'}
         </div>
-        {mode === 'deposit' ? <Deposit /> : <Withdraw />}
+        {mode === 'deposit' ? <Deposit /> : <Withdraw back={back} />}
       </div>
     </div>
   )

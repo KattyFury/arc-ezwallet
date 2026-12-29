@@ -4,7 +4,7 @@ import Icon from '../components/Icon'
 import { loadContacts, saveContacts } from '../store'
 import { shortenAddr } from '../data'
 import ScreenSheet from '../components/ScreenSheet'
-import ExitBar from '../components/ExitBar'
+import NavBar from '../components/NavBar'
 import { GRADIENT } from '../brandBg'
 import { isValidAddress } from '../money'
 
@@ -192,14 +192,12 @@ export default function Contacts() {
         )}
       </div>
 
-      <div className="row-10 row10-dual">
-        <button className="btn btn-secondary" onClick={() => navigate('Home')}>Back</button>
-        {/* TEXT ONLY, no icon (user decision 07-29): every Back/<action> button pair in the app is plain text -
-            an icon on just this one looked out of place. */}
+      {/* A navbar tab since 2026-12-29: no Back, no Exit. */}
+      <div className="row-10 row10-single">
         <button className="btn btn-primary" onClick={openAdd}>Add</button>
       </div>
 
-      <ExitBar onClick={() => navigate('Home')} />
+      <NavBar active="Contacts" />
 
       <input ref={fileRef} type="file" accept="image/*" onChange={pickFile} style={{ display: 'none' }} />
 

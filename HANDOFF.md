@@ -1,7 +1,7 @@
 # HANDOFF: ezwallet
 
-**Updated:** 2026-12-27 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
-**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. **On `test` only (owner: test site first, not `main`): the new Home (layout B) + navbar, and the swap core. No screen uses the cross-chain part yet, no real transfer made.**
+**Updated:** 2026-12-29 · **Repo:** `KattyFury/arc-ezwallet` (public) · **Local:** `D:\Codes\arc-ezwallet`
+**Status:** ezwallet.cash and test.ezwallet.cash serve **Arc MAINNET** (real money). The app is being re-framed as payment-only. **On `test` only (owner: test site first, not `main`): the new Home ("One card") + navbar, and the swap core. No screen uses the cross-chain part yet, no real transfer made.**
 
 Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a live measurement. Older detail: `docs/archive/`, `MAINNET-AUDIT.md`.
 
@@ -16,18 +16,21 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 5. Owner, before clean up: Borrow > "Repay all & close" on the test loan, then swap the returned cirBTC to USDC.
 6. Before `main`: set `RELAY_API_KEY` (secret; value = `EZWALLET_RELAY_API_KEY` in `.secrets/keys.env`) on the mainnet Pages project. The test site has it. Without it Relay routes answer 503.
 
-## New Home (built 2026-12-27)
-- `src/screens/Home.jsx` replaces HomeSend + HomeReceive. Balances are read again 5 s after the previous read ends, one at a time, paused while the tab is hidden.
-- Navbar (`src/components/NavBar.jsx`): Home, Swap, History, Menu. Service hub moved to Menu. Menu still shows the USD total on top.
-- Checked in mock mode at 393x852, 375x667, 320x568, 1440x900. Not checked: a signed-in wallet on a real phone (QR scan, Share).
+## New Home (built 2026-12-29, replaces layout B)
+- Owner's pick: option 1 "One card", with Send and Receive as two flat full-width buttons, one above the other. No QR on Home.
+- `src/screens/Home.jsx`, on the 10-row grid: row 1 address + copy + bell; rows 2-5 one card (USDC, EURC, "Other tokens" unfolds inside it, folds after 10 min without a touch); rows 6-9 shortcuts, Send, Receive; row 10 navbar.
+- `src/shortcuts.js`: 7 shortcuts, chosen and ordered by the user, saved per wallet on the device; the 8th button is always Edit.
+- `src/components/NotifBell.jsx` (was NotifArea): polls every 5 s, green pill over row 1 for 6 s when money arrives, tap = full list (24 h). Used on Home and Receive only.
+- `src/screens/Receive.jsx`: plain wallet QR, address, Share, "Set amount" (CreateQR).
+- Navbar: Home, Contacts, History, Account (`MenuScreen.jsx`). Swap is a shortcut and in Service hub. Saved QR has a row in Account.
+- Checked: tests, build, render to HTML without a browser. NOT checked: how it looks on a screen, taps, the pill with real money. Codex review pending (its login expired).
 - Known, accepted: a brand-new wallet whose first history read fails right before its first payment gets no notification; balance and History are right.
 
 ## Decided 2026-12-27 (wins over the older list below)
 - Login: email + PIN only. Web3 login (MetaMask) and "Pay from" are removed. Warn current MetaMask users first.
 - Main balance = USDC and EURC amounts side by side ("1,250.00 USDC  340.50 EURC"), no USD total. Other assets are secondary, in a dropdown.
 - Features: send, receive, swap + bridge merged into one.
-- Home = one screen, layout B, top to bottom: balance, notifications, wallet QR, one row (Contacts, Send, Receive, Saved QR), navbar.
-- Send opens two choices: paste address (left), scan QR (right). Receive opens custom QR.
+- Send opens two choices: paste address (left), scan QR (right). Receive opens the wallet QR, custom amount from there.
 - The old plan file on the Desktop was deleted by the owner; this file is the spec.
 
 ## Swap core (built 2026-12-27)
