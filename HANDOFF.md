@@ -6,10 +6,10 @@
 Read `CLAUDE.md` and this file first. No guessed numbers: official docs, then a live measurement. Older detail: `docs/archive/`, `MAINNET-AUDIT.md`.
 
 ## Workflow
-Every change goes to BOTH branches: commit on `test`, `git checkout main && git merge --ff-only test`, push both. Pages auto-deploys both. The new version reaches `main` once, when all three parts are done; until then its code stays on `test`.
+Every change goes to BOTH branches: commit on `test`, `git checkout main && git merge --ff-only test`, push both. Pages auto-deploys both. The new version reaches `main` once, when all three parts are done; until then its code stays on `test`. Exception: a small fix the owner wants live now is cherry-picked to `main`, then `main` is merged back into `test` so `--ff-only` still works.
 
 ## Next, in order
-1. Owner tries the new Home on test.ezwallet.cash.
+1. Owner tries the new Home on test.ezwallet.cash. Codex review of it once `codex login` works (owner must allow device-code login in ChatGPT security settings).
 2. First real transfer, small, with the owner's OK: one Relay route, one CCTP route, one deposit into Arc. Asked 2026-12-27, no answer yet: 5 USDC Arc to Base; needs his OK and a Base address that is not his ezwallet address.
 3. Swap screen: add the network choice (one screen for swap + bridge).
 4. Web3 login: the button and popup are gone from Login (2026-12-29, `test` and `main`). People already logged in with MetaMask keep working (`web3wallet` branches in boot, PinGate, SendConfirm, MenuScreen) but cannot log in again after sign-out. Later: delete those branches.
@@ -23,15 +23,14 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 - `src/components/NotifBell.jsx` (was NotifArea): polls every 5 s, green pill over row 1 for 6 s when money arrives, tap = full list (24 h). Used on Home and Receive only.
 - `src/screens/Receive.jsx`: plain wallet QR, address, Share, "Set amount" (CreateQR).
 - Navbar: Home, Contacts, History, Account (`MenuScreen.jsx`). Swap is a shortcut and in Service hub. Saved QR has a row in Account.
-- Checked: tests, build, render to HTML without a browser. NOT checked: how it looks on a screen, taps, the pill with real money. Codex review pending (its login expired).
+- Checked: tests, build, render to HTML without a browser. NOT checked: how it looks on a screen, taps, the pill with real money.
 - Known, accepted: a brand-new wallet whose first history read fails right before its first payment gets no notification; balance and History are right.
 
 ## Decided 2026-12-27 (wins over the older list below)
-- Login: email + PIN only. Web3 login (MetaMask) and "Pay from" are removed. Warn current MetaMask users first.
+- Login: email + PIN only. Web3 login (MetaMask) and "Pay from" are removed, no warning to MetaMask users (owner, 2026-12-29).
 - Main balance = USDC and EURC amounts side by side ("1,250.00 USDC  340.50 EURC"), no USD total. Other assets are secondary, in a dropdown.
 - Features: send, receive, swap + bridge merged into one.
 - Send opens two choices: paste address (left), scan QR (right). Receive opens the wallet QR, custom amount from there.
-- The old plan file on the Desktop was deleted by the owner; this file is the spec.
 
 ## Swap core (built 2026-12-27)
 - One endpoint, `/api/swap`. No `toChain` = same-chain swap, unchanged (Circle kit). `toChain` = `functions/api/_bridge.js` + `_bridgeCore.js`; actions and params are listed at the top of `_bridge.js`.
@@ -46,9 +45,7 @@ Every change goes to BOTH branches: commit on `test`, `git checkout main && git 
 
 ## Decided earlier (50 questions, 2026-12-23)
 - **Product:** pay anyone, on the network they use, from one balance on Arc. First users do not know crypto. English UI. Network words only when the user must choose.
-- **Tabs:** Pay (first screen: balance + pay), Get paid, History, Menu. Bell top right.
 - **Remove with code:** Lending, Borrow, Memes, Service hub (after the loan is closed). **Hide:** Exchange, back right after v1 as USDC⇄EURC in Menu; auto-convert needs its swap core. Other tokens: view + send in Menu.
-- **Login:** email main, MetaMask small. MetaMask also gets "Pay from" (app preselects, user pays that chain's gas).
 - **Pay:** ask "What does the receiver use?" (ezwallet / exchange / other wallet) when the address has no network; popular networks first. Fee on top, receiver gets the exact amount, no app fee. USDC default. Short of USDC: convert EURC, shown before the PIN. One PIN. Review shows fee, network, total, time. Note only inside Arc. Warn on a new address from 100 USDC. No limit. Receipt updates itself, saves as image.
 - **Get paid:** Arc QR, "From another network" button, exchange guide for Arc withdrawals only.
 - **Gather to Arc:** separate line under the balance, one tap + PIN, 0 gas for the user, always Fast where supported. Fee = estimated gas + about $0.10. Too small: shown, disabled. Gas wallet low: Telegram alert; empty: button locked.
